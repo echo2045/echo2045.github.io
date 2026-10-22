@@ -88,15 +88,20 @@ h1{
    panels — light fill, soft edge, and the page grid still reads through.
    flex:0 0 = never shrink, so a 4th card can never squeeze onto a full
    row; below 444px of container width the 3-up basis no longer fits and
-   it degrades on its own to 2-up, then 1-up. */
+   it degrades on its own to 2-up, then 1-up.
+
+   The card is deliberately short and tight: the horizontal padding is
+   unchanged (16px) so the text column stays exactly as wide as before and
+   no caption ever re-wraps, while the shorter box and smaller vertical
+   padding close the gap between the text and the border. */
 .statCard{
  flex:0 0 calc(33.333% - 8px);
  max-width:280px;
  min-width:140px;
- aspect-ratio:1.18;
+ aspect-ratio:1.4;
  border:1px solid rgba(140,215,255,.34);
  border-radius:14px;
- padding:16px;
+ padding:12px 16px;
  display:flex;
  flex-direction:column;
  justify-content:center;
@@ -115,7 +120,7 @@ h1{
  color:#55b9ff;
  font-size:2.5rem;
  font-weight:700;
- margin:8px 0;
+ margin:6px 0;
 }
 
 @media(max-width:1000px){

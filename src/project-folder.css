@@ -30,7 +30,6 @@
 .folder{
  --edge:rgba(140,215,255,.55);
  --edge-soft:rgba(140,215,255,.26);
- --br:#9fe0ff;
  --glass:linear-gradient(160deg,rgba(140,210,255,.26),rgba(70,155,235,.16) 45%,rgba(105,185,250,.22));
  position:relative;
  border-radius:20px;
@@ -57,27 +56,7 @@
  mask-image:linear-gradient(180deg,rgba(0,0,0,.85),rgba(0,0,0,.5));
 }
 
-/* Drafting corner brackets — the only frame the pane gets. Painted as solid
-   marks (not gradient slivers) so they read as blue annotation, not hairlines. */
-.folder::after{
- content:"";
- position:absolute;
- inset:0;
- pointer-events:none;
- background:
-  linear-gradient(var(--br),var(--br)) 14px 14px / 40px 3px no-repeat,
-  linear-gradient(var(--br),var(--br)) 14px 14px / 3px 40px no-repeat,
-  linear-gradient(var(--br),var(--br)) calc(100% - 14px) 14px / 40px 3px no-repeat,
-  linear-gradient(var(--br),var(--br)) calc(100% - 14px) 14px / 3px 40px no-repeat,
-  linear-gradient(var(--br),var(--br)) 14px calc(100% - 14px) / 40px 3px no-repeat,
-  linear-gradient(var(--br),var(--br)) 14px calc(100% - 14px) / 3px 40px no-repeat,
-  linear-gradient(var(--br),var(--br)) calc(100% - 14px) calc(100% - 14px) / 40px 3px no-repeat,
-  linear-gradient(var(--br),var(--br)) calc(100% - 14px) calc(100% - 14px) / 3px 40px no-repeat;
- filter:drop-shadow(0 0 7px rgba(127,212,255,.95));
- opacity:.9;
-}
-
-/* keep content above the grid + brackets */
+/* keep content above the grid */
 .folderTabs,.folderBody{ position:relative; z-index:1; }
 
 /* ---------------- Tabs ---------------- */
@@ -196,9 +175,6 @@
 .carouselViewport{
  overflow:hidden;
   padding:8px 0 4px;
-  /* fade the outermost slivers so cards enter/leave rather than get cut */
-  -webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);
-  mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);
 }
 
 .carouselTrack{
@@ -208,36 +184,31 @@
   will-change:transform;
 }
 
-/* Cards nearer the centre sit larger and brighter, giving the wheel depth. */
+/* Cards nearer the centre sit larger, giving the wheel depth. Every card
+   keeps full opacity and full colour — only the scale changes. */
 .carouselSlot{
  flex:0 0 330px;
  transform-origin:center center;
- transition:opacity .45s ease,filter .45s ease,transform .45s ease;
+ transition:transform .45s ease;
 }
 
 .carouselSlot[data-offset="0"]{
   transform:scale(1.04);
-  opacity:1;
-  filter:none;
   z-index:2;
 }
 
 .carouselSlot[data-offset="1"],
 .carouselSlot[data-offset="-1"]{
-  opacity:.62;
-  filter:saturate(.8) brightness(.85);
   transform:scale(.93);
   z-index:1;
 }
 
-/* Anything beyond one step of the centre is faded but still in the ring,
+/* Beyond one step of the centre the card is smaller but still fully drawn,
    so 05 -> 01 slides in from the right with a card already there. */
 .carouselSlot[data-offset="-2"],
 .carouselSlot[data-offset="2"],
 .carouselSlot[data-offset="-3"],
 .carouselSlot[data-offset="3"]{
-  opacity:.22;
-  filter:saturate(.6) brightness(.7);
   transform:scale(.86);
   z-index:0;
 }
@@ -727,15 +698,6 @@
   box-shadow:0 0 12px rgba(127,212,255,.85);
 }
 
-.counter{
- color:rgba(190,225,250,.65);
- font-size:.76rem;
- font-weight:700;
- letter-spacing:.12em;
-  min-width:64px;
-  text-align:center;
-}
-
 /* ---------------- Reduced motion ---------------- */
 
 @media(prefers-reduced-motion:reduce){
@@ -764,8 +726,4 @@
  /* Narrower card on phones so the edge fade never clips card text. */
  .carouselSlot{ flex-basis:70vw; }
  .coverArt{ flex:0 0 36%; }
- .carouselViewport{
-  -webkit-mask-image:none;
-  mask-image:none;
- }
 }

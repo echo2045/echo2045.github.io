@@ -253,7 +253,7 @@ function Carousel({ projects, position, onStep, onOpen }) {
 
   const count = projects.length;
 
-  // Real index wrapped into 0..count-1, so dots/counter always read 01..05.
+  // Real index wrapped into 0..count-1, so the dots always read 01..05.
   const index = count ? ((position % count) + count) % count : 0;
 
   useEffect(() => {
@@ -363,10 +363,6 @@ function Carousel({ projects, position, onStep, onOpen }) {
             ))}
           </div>
 
-          <span className="counter">
-            {String(index + 1).padStart(2, "0")} / {String(count).padStart(2, "0")}
-          </span>
-
           <button
             type="button"
             className="navBtn"
@@ -408,7 +404,7 @@ export default function ProjectFolder() {
   const [tab, setTab] = useState(PROJECT_TABS[0].id);
   // `position` is a virtual wheel position that only ever counts up or down,
   // so the carousel never has to scroll "back" to the start. It is wrapped
-  // into a real index where it matters (dots, counter, opened project).
+  // into a real index where it matters (dots, opened project).
   const [positionByTab, setPositionByTab] = useState({});
   const [openByTab, setOpenByTab] = useState({});
 

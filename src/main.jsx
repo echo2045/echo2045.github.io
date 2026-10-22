@@ -18,8 +18,7 @@ const esportsStats = [
 ["Organised","5+","LAN Tournaments"],
 ["Supported","500+","Players Supported"],
 ["Managed","24+","Competitive Teams Managed"],
-["Hosted","2","National Qualifiers Hosted"],
-["","","Organised National Team Participation in International Events"]
+["Hosted","2","National Qualifiers Hosted"]
 ];
 
 function Card({data}) {
