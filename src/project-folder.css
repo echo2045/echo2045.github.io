@@ -120,22 +120,6 @@
 
 .tabText{ white-space:nowrap; }
 
-.tabCount{
- min-width:20px;
- padding:1px 6px;
- border-radius:999px;
- background:rgba(127,212,255,.20);
- color:#cfeeff;
- font-size:.72rem;
- font-weight:700;
- text-align:center;
-}
-
-.folderTab.isOn .tabCount{
- background:rgba(190,240,255,.34);
- color:#06202f;
-}
-
 /* ---------------- Body ---------------- */
 
 /* No top rule — the tab strip fades into the body. */

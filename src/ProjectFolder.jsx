@@ -528,7 +528,6 @@ export default function ProjectFolder() {
                 >
                   <span className="tabGlow" aria-hidden="true" />
                   <span className="tabText">{t.label}</span>
-                  {t.gallery ? null : <span className="tabCount">{PROJECTS_BY_TAB[t.id].length}</span>}
                 </button>
               );
             })}

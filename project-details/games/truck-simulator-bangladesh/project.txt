@@ -2,7 +2,7 @@ title: Truck Simulator Bangladesh
 order: 3
 role: Game Systems Programmer
 engine: Unity
-year: Systems
+year: Live
 hue: 212
 tags: Unity • Mobile • Game Systems
 cover: TSBD Icon.jpg

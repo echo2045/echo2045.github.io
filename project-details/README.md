@@ -11,8 +11,7 @@ project-details/
 │  │  └─ media files      ← anything you drop here shows up
 │  ├─ endless-dhaka/
 │  ├─ truck-simulator-bangladesh/
-│  ├─ purrfect-collars/
-│  └─ panic-titanic/
+│  └─ purrfect-collars/
 ├─ Research Projects/
 │  └─ Stinger/
 └─ esports/
