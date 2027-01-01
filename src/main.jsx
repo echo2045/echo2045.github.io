@@ -21,6 +21,26 @@ const esportsStats = [
 ["Hosted","2","National Qualifiers Hosted"]
 ];
 
+const contacts = [
+["Email","forkannafis@gmail.com","mailto:forkannafis@gmail.com"],
+["LinkedIn","Nafis Forkan","https://www.linkedin.com/in/nafis-forkan-b24922184/"],
+// Discord has no public link for a username, so this one is plain text.
+["Discord","echo_20"]
+];
+
+function Contact() {
+ return (
+  <address className="contact" aria-label="Contact">
+    {contacts.map(([label,text,href])=>{
+      const content = <><span className="contactLabel">{label}</span> {text}</>;
+      if (!href) return <span key={label} className="linkChip contactText">{content}</span>;
+      const newTab = href.startsWith("http") ? {target:"_blank",rel:"noreferrer noopener"} : {};
+      return <a key={label} className="linkChip isLive" href={href} {...newTab}>{content}</a>;
+    })}
+  </address>
+ );
+}
+
 function Card({data}) {
  return (
   <div className="statCard">
@@ -51,6 +71,7 @@ function App(){
     <p>Gameplay Programmer • Unity • Unreal Engine • Game Systems</p>
     <div className="divider"></div>
     <p>Building games, gameplay systems, and player-focused experiences.</p>
+    <Contact/>
    </section>
 
    <section className="achievementArea">

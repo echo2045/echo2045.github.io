@@ -49,6 +49,25 @@ h1{
  box-shadow:0 0 14px rgba(127,212,255,.85);
 }
 
+.contact{
+ display:flex;
+ flex-wrap:wrap;
+ gap:10px;
+ margin-top:26px;
+ font-style:normal;
+}
+
+.contactLabel{
+ margin-right:5px;
+ color:var(--blue-bright);
+}
+
+.contactText{
+ border:1px solid rgba(150,220,255,.3);
+ color:#d9f2ff;
+ user-select:all;
+}
+
 /* Two fixed containers */
 .achievementArea{
  display:flex;
