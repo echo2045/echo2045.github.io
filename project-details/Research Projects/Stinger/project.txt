@@ -1,10 +1,10 @@
 title: Stinger - An Asymmetric Multiplayer Serious Game for Dengue Awareness
 order: 1
 role: Team Lead, First Author
-engine: Research
+engine: Unreal Engine 5
 year: 2025
 hue: 178
-tags: Research • IEEE • Serious Games
+tags: Unreal Engine 5 • Multiplayer • Research • IEEE • Serious Games
 cover: 830485435_1042046825533537_1312020058854481794_n.jpg
 
 summary: Published IEEE research paper on serious games.
