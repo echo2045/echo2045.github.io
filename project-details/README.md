@@ -187,7 +187,7 @@ usually indistinguishable on screen and many times smaller.
 ```
 # project-details/games/bangladesh-bus-simulator/project.txt
 
-title: Bangladesh Bus Simulator
+title: Bus Simulator Bangladesh
 order: 1
 role: Gameplay Programmer
 engine: Unity

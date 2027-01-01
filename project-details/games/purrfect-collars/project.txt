@@ -14,9 +14,9 @@ intro:
 Purrfect Collars is a cozy single-player shopkeeping adventure. As a witch, design collars, enchant them with potions, manage your shop and meet interesting new customers! Each collar holds meaning, every cat a story!
 
 Responsibilities:
-- Planned and Designed initial core game concept
-- Researched real world products for game ideas
-- Developed game prototype for publisher consultation which lead to the project getting the go-ahead
+- Planned and designed the initial core game concept
+- Researched real-world products for game ideas
+- Developed a game prototype for publisher consultation, which led to the project getting the go-ahead
 
 links:
 Steam Page:  https://store.steampowered.com/app/4000520/Purrfect_Collars/

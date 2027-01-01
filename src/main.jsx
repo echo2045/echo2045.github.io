@@ -7,7 +7,7 @@ import ProjectFolder from "./ProjectFolder.jsx";
 import { HERO_PICTURES } from "./projects.js";
 
 const gameStats = [
-["Updating and Maintaining","5M+","Downloads Scale Game"],
+["Updating and Maintaining","5M+","Download-Scale Game"],
 ["Contributed to","100K+","New Downloads"],
 ["Published","1","IEEE Research Paper on Serious Games"],
 ["","3","Games Live"],
@@ -17,9 +17,9 @@ const gameStats = [
 const esportsStats = [
 ["Organised","10+","Online Tournaments"],
 ["Organised","5+","LAN Tournaments"],
-["Supported","500+","Players Supported"],
-["Managed","24+","Competitive Teams Managed"],
-["Hosted","2","National Qualifiers Hosted"]
+["Supported","500+","Players"],
+["Managed","24+","Competitive Teams"],
+["Hosted","2","National Qualifiers"]
 ];
 
 const contacts = [

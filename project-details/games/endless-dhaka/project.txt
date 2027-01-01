@@ -16,9 +16,9 @@ Responsibilities:
 - Garage System
 - Shop System
 - Car Customisation
-- Save system
+- Save System
 - AI Racing Cars
-- UI Controlls
+- UI Controls
 - Overall Gameplay Logic
 - Multiplayer Solution with Fusion 2
 

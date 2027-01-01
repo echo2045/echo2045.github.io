@@ -1,4 +1,4 @@
-title: Bangladesh Bus Simulator
+title: Bus Simulator Bangladesh
 order: 1
 role: Unity Developer
 engine: Unity
@@ -13,14 +13,14 @@ intro:
 Experience the thrill of driving through Bangladesh’s vibrant roads in a realistic bus simulation adventure. Manage your own bus, explore familiar routes, navigate challenging traffic, and bring the country’s unique transport culture to life behind the wheel.
 
 Responsibilities:
-- Update and maintain the live build end to end.
+- Updating and maintaining the live build end to end.
 - Content delivery rework using Addressables and Cloudflare Web Services.
 - Revamping Weather System.
 - Revamping Traffic System.
 - Updating Backend Systems on Firebase.
 - Implementing Leaderboard System.
 - Ongoing optimization and bug fixing.
-- Conducting 30+ Playtesting with 40+ testers and community leaders. 
+- Conducting 30+ playtesting sessions with 40+ testers and community leaders.
 
 links:
 - Play Store: https://play.google.com/store/apps/details?id=com.GhostInteractive.BusSimulatorBangladesh&hl=en
