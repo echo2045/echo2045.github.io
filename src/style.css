@@ -53,6 +53,10 @@ body{
  height:calc(var(--tile)*2.5);
  margin-top:30px;
  perspective:1100px;
+ cursor:grab;
+ user-select:none;
+ /* Sideways swipes turn the ring; up and down still scrolls the page. */
+ touch-action:pan-y;
 }
 
 .orbitTilt,.orbitRing,.orbitSlot{
@@ -132,7 +136,14 @@ body{
  50%{ filter:brightness(.4); }
 }
 
-.orbit:hover *{ animation-play-state:paused; }
+.orbit.isGrabbed{ cursor:grabbing; }
+
+.orbit.isGrabbed *{ animation-play-state:paused; }
+
+/* Touch screens keep "hover" after a tap, which would freeze the ring. */
+@media(hover:hover){
+ .orbit:hover *{ animation-play-state:paused; }
+}
 
 @media(prefers-reduced-motion:reduce){
  .orbit *{ animation-play-state:paused; }
