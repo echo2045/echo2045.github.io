@@ -401,26 +401,64 @@ function ProjectGrid({ projects, onOpen }) {
 }
 
 /* ------------------------------------------------------------------ *
- *  Photo gallery — a sideways-scrolling strip (esports tab)
+ *  Photo gallery — an endless sideways-scrolling strip (esports tab)
+ *
+ *  The pictures are drawn twice in a row. Both copies look identical, so
+ *  moving by exactly one copy's width is invisible; that is how the strip
+ *  rolls from the last picture straight on to the first, in both directions.
  * ------------------------------------------------------------------ */
 
 function PhotoGallery({ photos }) {
   const stripRef = useRef(null);
+  const idleTimer = useRef(0);
   const reduce = useReducedMotion();
+
+  useEffect(() => () => clearTimeout(idleTimer.current), []);
 
   if (!photos.length) return <p className="galleryEmpty">Photos coming soon.</p>;
 
+  // Distance from a picture to its twin in the second copy.
+  const loopWidth = (el) => el.children[photos.length].offsetLeft - el.children[0].offsetLeft;
+
   const scroll = (direction) => {
     const el = stripRef.current;
-    el?.scrollBy({ left: direction * el.clientWidth * 0.8, behavior: reduce ? "auto" : "smooth" });
+    if (!el) return;
+    const loop = loopWidth(el);
+    const distance = el.clientWidth * 0.8;
+    // Hop to the twin position first whenever this move would hit an end.
+    if (direction > 0 && el.scrollLeft > loop + 1) el.scrollLeft -= loop;
+    if (direction < 0 && el.scrollLeft < distance) el.scrollLeft += loop;
+    el.scrollBy({ left: direction * distance, behavior: reduce ? "auto" : "smooth" });
+  };
+
+  // After a swipe or drag settles, step away from either end so there is
+  // always more to scroll.
+  const onScroll = () => {
+    clearTimeout(idleTimer.current);
+    idleTimer.current = setTimeout(() => {
+      const el = stripRef.current;
+      if (!el) return;
+      const loop = loopWidth(el);
+      if (el.scrollLeft <= 0) el.scrollLeft = loop;
+      else if (el.scrollLeft > loop + el.clientWidth) el.scrollLeft -= loop;
+    }, 180);
   };
 
   return (
     <div>
-      <div className="galleryStrip" ref={stripRef} tabIndex={0} role="region" aria-label="Esports event photos">
-        {photos.map((src, i) => (
-          <img key={src} src={src} alt={`Esports event photo ${i + 1}`} decoding="async" />
-        ))}
+      <div className="galleryStrip" ref={stripRef} onScroll={onScroll} tabIndex={0} role="region" aria-label="Esports event photos">
+        {[...photos, ...photos].map((src, i) => {
+          const isCopy = i >= photos.length;
+          return (
+            <img
+              key={i}
+              src={src}
+              alt={isCopy ? "" : `Esports event photo ${i + 1}`}
+              aria-hidden={isCopy || undefined}
+              decoding="async"
+            />
+          );
+        })}
       </div>
 
       {photos.length > 1 ? (

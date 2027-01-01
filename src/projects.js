@@ -446,17 +446,21 @@ const esportsPhotos = import.meta.glob(
   { query: "?url", import: "default", eager: true },
 );
 
-// Fisher-Yates. Runs once per page load, so the order is new on every visit
-// but holds still while someone switches between tabs.
-function shuffle(items) {
-  const out = [...items];
-  for (let i = out.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [out[i], out[j]] = [out[j], out[i]];
-  }
-  return out;
+// A fixed random order: each picture's place comes from scrambling its filename
+// with this number. Change the number to any other to rearrange the gallery.
+const GALLERY_ORDER = 557;
+
+function orderRank(path) {
+  let h = 2166136261;
+  for (const c of `${GALLERY_ORDER}:${fileNameOf(path)}`) h = Math.imul(h ^ c.charCodeAt(0), 16777619);
+  h ^= h >>> 16;
+  h = Math.imul(h, 2246822507);
+  h ^= h >>> 13;
+  return h >>> 0;
 }
 
-export const ESPORTS_PHOTOS = shuffle(Object.values(esportsPhotos));
+export const ESPORTS_PHOTOS = Object.entries(esportsPhotos)
+  .sort(([a], [b]) => orderRank(a) - orderRank(b))
+  .map(([, url]) => url);
 
 export const PROJECT_TABS = TAB_META.filter((t) => t.gallery || PROJECTS_BY_TAB[t.id].length > 0);

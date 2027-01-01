@@ -30,8 +30,8 @@ You can name folders however you like (`Stinger` reads better than
 another folder in the same tab.
 
 **Esports is different:** that tab is a photo gallery. Drop pictures into
-`esports/gallery/` and they appear in a random order on each visit. The
-`project.txt` files under `esports/` are not shown.
+`esports/gallery/` and they are mixed in at random. To rearrange them, change
+the `GALLERY_ORDER` number in `src/projects.js`. The `project.txt` files under `esports/` are not shown.
 
 ---
 
