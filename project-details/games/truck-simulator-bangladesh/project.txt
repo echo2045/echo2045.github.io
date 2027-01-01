@@ -10,11 +10,10 @@ cover: TSBD Icon.jpg
 summary: Custom traffic system designed for realistic simulation.
 
 intro:
-Designed and programmed a custom traffic system tailored for realistic
-simulation and player experience.
+Haul cargo across Bangladesh in locally styled trucks, from crowded city streets to quiet village roads. Take on delivery jobs and earn rewards along the way.
 
 highlights:
-- Custom traffic system architecture.
+- Designed and programmed a custom traffic system for realistic simulation.
 - Developed and implemented a refuelling system for fuel stations.
 - Optimised game assets and map loading to overcome Unity's floating-point precision errors.
 
