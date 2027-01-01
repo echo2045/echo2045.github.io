@@ -4,7 +4,7 @@ role: Game Systems Programmer
 engine: Unity
 year: Live
 hue: 212
-tags: Unity • Mobile • Game Systems
+tags: Unity • Mobile • Simulation
 cover: TSBD Icon.jpg
 
 summary: Custom traffic system designed for realistic simulation.
