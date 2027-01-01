@@ -4,6 +4,7 @@ import { createRoot } from "react-dom/client";
 import "./style.css";
 import "./project-folder.css";
 import ProjectFolder from "./ProjectFolder.jsx";
+import { HERO_PICTURES } from "./projects.js";
 
 const gameStats = [
 ["Updating and Maintaining","5M+","Downloads Scale Game"],
@@ -41,6 +42,28 @@ function Contact() {
  );
 }
 
+// A slow 3D ring of project pictures. Purely decorative, so screen readers
+// skip it. All the motion is CSS (see "Hero orbit" in style.css).
+function HeroOrbit() {
+ const count = HERO_PICTURES.length;
+ return (
+  <div className="orbit" aria-hidden="true">
+    <div className="orbitTilt">
+      <div className="orbitRing">
+        <div className="orbitPath"/>
+        {HERO_PICTURES.map(({src,fit},i)=>(
+          <div key={src} className="orbitSlot" style={{"--turn":i/count}}>
+            <div className="orbitFace">
+              <img src={src} alt="" style={{objectFit:fit}}/>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+ );
+}
+
 function Card({data}) {
  return (
   <div className="statCard">
@@ -66,12 +89,15 @@ function App(){
  return (
   <main>
    <section className="hero">
+    <div className="heroText">
     <h1>Nafis Forkan</h1>
     <h3>Game Developer</h3>
     <p>Gameplay Programmer • Unity • Unreal Engine • Game Systems</p>
     <div className="divider"></div>
     <p>Building games, gameplay systems, and player-focused experiences.</p>
     <Contact/>
+    </div>
+    <HeroOrbit/>
    </section>
 
    <section className="achievementArea">

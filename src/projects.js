@@ -463,4 +463,19 @@ export const ESPORTS_PHOTOS = Object.entries(esportsPhotos)
   .sort(([a], [b]) => orderRank(a) - orderRank(b))
   .map(([, url]) => url);
 
+// Pictures that orbit beside the name at the top of the page: every game cover,
+// every research cover, and these two esports logos.
+const HERO_LOGOS = ["road-to-iesf-2022-logo.jpg", "lol-bangladesh-logo.jpg"];
+
+const heroCovers = [...PROJECTS_BY_TAB.games, ...PROJECTS_BY_TAB.research]
+  .filter((p) => p.cover)
+  .map((p) => ({ src: p.cover, fit: p.coverFit }));
+
+const heroLogos = HERO_LOGOS.map((name) => {
+  const match = Object.entries(esportsPhotos).find(([path]) => fileNameOf(path) === name);
+  return match && { src: match[1], fit: "cover" };
+}).filter(Boolean);
+
+export const HERO_PICTURES = [...heroCovers, ...heroLogos];
+
 export const PROJECT_TABS = TAB_META.filter((t) => t.gallery || PROJECTS_BY_TAB[t.id].length > 0);
