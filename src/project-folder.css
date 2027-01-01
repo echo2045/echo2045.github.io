@@ -648,6 +648,40 @@
  cursor:default;
 }
 
+/* ---------------- Photo gallery ---------------- */
+
+/* Every photo shares one height and keeps its own shape, so nothing is
+   cropped whether it was taken upright or sideways. */
+.galleryStrip{
+ display:flex;
+ gap:14px;
+ overflow-x:auto;
+ padding:4px 2px 14px;
+ scrollbar-width:thin;
+ scrollbar-color:rgba(127,212,255,.5) transparent;
+}
+
+.galleryStrip:focus-visible{
+ outline:2px solid #bfeaff;
+ outline-offset:2px;
+ border-radius:12px;
+}
+
+.galleryStrip img{
+ flex:none;
+ height:clamp(220px,50vh,420px);
+ width:auto;
+ border-radius:12px;
+ box-shadow:0 0 20px rgba(70,170,255,.14);
+}
+
+.galleryEmpty{
+ margin:0;
+ padding:50px 0;
+ text-align:center;
+ color:rgba(200,228,250,.7);
+}
+
 /* ---------------- Carousel controls ---------------- */
 
 .carouselControls{

@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, MotionConfig, motion, useReducedMotion } from "framer-motion";
-import { PROJECT_TABS, PROJECTS_BY_TAB } from "./projects.js";
+import { ESPORTS_PHOTOS, PROJECT_TABS, PROJECTS_BY_TAB } from "./projects.js";
 
 /* ------------------------------------------------------------------ *
  *  Motion presets
@@ -400,6 +400,43 @@ function ProjectGrid({ projects, onOpen }) {
   );
 }
 
+/* ------------------------------------------------------------------ *
+ *  Photo gallery — a sideways-scrolling strip (esports tab)
+ * ------------------------------------------------------------------ */
+
+function PhotoGallery({ photos }) {
+  const stripRef = useRef(null);
+  const reduce = useReducedMotion();
+
+  if (!photos.length) return <p className="galleryEmpty">Photos coming soon.</p>;
+
+  const scroll = (direction) => {
+    const el = stripRef.current;
+    el?.scrollBy({ left: direction * el.clientWidth * 0.8, behavior: reduce ? "auto" : "smooth" });
+  };
+
+  return (
+    <div>
+      <div className="galleryStrip" ref={stripRef} tabIndex={0} role="region" aria-label="Esports event photos">
+        {photos.map((src, i) => (
+          <img key={src} src={src} alt={`Esports event photo ${i + 1}`} decoding="async" />
+        ))}
+      </div>
+
+      {photos.length > 1 ? (
+        <div className="carouselControls">
+          <button type="button" className="navBtn" onClick={() => scroll(-1)} aria-label="Previous photos">
+            ←
+          </button>
+          <button type="button" className="navBtn" onClick={() => scroll(1)} aria-label="Next photos">
+            →
+          </button>
+        </div>
+      ) : null}
+    </div>
+  );
+}
+
 export default function ProjectFolder() {
   const [tab, setTab] = useState(PROJECT_TABS[0].id);
   // `position` is a virtual wheel position that only ever counts up or down,
@@ -408,6 +445,7 @@ export default function ProjectFolder() {
   const [positionByTab, setPositionByTab] = useState({});
   const [openByTab, setOpenByTab] = useState({});
 
+  const isGallery = PROJECT_TABS.find((t) => t.id === tab)?.gallery;
   const projects = PROJECTS_BY_TAB[tab];
   const count = projects.length;
   const position = positionByTab[tab] ?? 0;
@@ -452,7 +490,7 @@ export default function ProjectFolder() {
                 >
                   <span className="tabGlow" aria-hidden="true" />
                   <span className="tabText">{t.label}</span>
-                  <span className="tabCount">{PROJECTS_BY_TAB[t.id].length}</span>
+                  {t.gallery ? null : <span className="tabCount">{PROJECTS_BY_TAB[t.id].length}</span>}
                 </button>
               );
             })}
@@ -484,7 +522,9 @@ export default function ProjectFolder() {
                       exit={{ opacity: 0 }}
                       transition={{ duration: 0.28, ease: EASE }}
                     >
-                      {count >= WHEEL_MIN ? (
+                      {isGallery ? (
+                        <PhotoGallery photos={ESPORTS_PHOTOS} />
+                      ) : count >= WHEEL_MIN ? (
                         <Carousel
                           projects={projects}
                           position={position}

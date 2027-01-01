@@ -23,7 +23,7 @@
 const TAB_META = [
   { id: "games", folder: "games", label: "Game Development Projects" },
   { id: "research", folder: "Research Projects", label: "Research Projects" },
-  { id: "esports", folder: "esports", label: "Esports Events" },
+  { id: "esports", folder: "esports", label: "Esports Events", gallery: true },
 ];
 
 const VIDEO_EXTENSIONS = ["mp4", "webm", "mov", "ogv", "m4v"];
@@ -438,4 +438,25 @@ export const PROJECTS_BY_TAB = Object.fromEntries(
   TAB_META.map((t) => [t.id, byTab.get(t.folder) ?? []]),
 );
 
-export const PROJECT_TABS = TAB_META.filter((t) => PROJECTS_BY_TAB[t.id].length > 0);
+// The esports tab is a plain photo gallery: every picture anywhere under
+// project-details/esports is shown. Cameras often write ".JPG", and the glob is
+// case-sensitive, so both spellings are listed.
+const esportsPhotos = import.meta.glob(
+  "../project-details/esports/**/*.{webp,avif,jpg,jpeg,png,gif,WEBP,AVIF,JPG,JPEG,PNG,GIF}",
+  { query: "?url", import: "default", eager: true },
+);
+
+// Fisher-Yates. Runs once per page load, so the order is new on every visit
+// but holds still while someone switches between tabs.
+function shuffle(items) {
+  const out = [...items];
+  for (let i = out.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [out[i], out[j]] = [out[j], out[i]];
+  }
+  return out;
+}
+
+export const ESPORTS_PHOTOS = shuffle(Object.values(esportsPhotos));
+
+export const PROJECT_TABS = TAB_META.filter((t) => t.gallery || PROJECTS_BY_TAB[t.id].length > 0);
