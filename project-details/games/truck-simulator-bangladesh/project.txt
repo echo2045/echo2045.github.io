@@ -15,6 +15,8 @@ simulation and player experience.
 
 highlights:
 - Custom traffic system architecture.
+- Developed and implemented a refuelling system for fuel stations.
+- Optimised game assets and map loading to overcome Unity's floating-point precision errors.
 
 links:
 - Play Store | https://play.google.com/store/apps/details?id=com.GhostInteractive.TruckSimulatorBangladesh&hl=en
