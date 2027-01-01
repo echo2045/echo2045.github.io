@@ -6,8 +6,8 @@ import "./project-folder.css";
 import ProjectFolder from "./ProjectFolder.jsx";
 
 const gameStats = [
-["Updating and Maintaining","10M+","Downloads Scale Game"],
-["Contributed to","~1M","New Downloads"],
+["Updating and Maintaining","5M+","Downloads Scale Game"],
+["Contributed to","100K+","New Downloads"],
 ["Published","1","IEEE Research Paper on Serious Games"],
 ["","3","Games Live"],
 ["","2","Upcoming Games"]

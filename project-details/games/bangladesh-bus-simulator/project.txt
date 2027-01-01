@@ -7,7 +7,7 @@ hue: 205
 tags: Unity • Mobile • Live Project • Simulation
 cover: BSBD_slim.png
 
-summary: Updating and Maintaining Gameplay systems for a 10M+ Download Scale published game
+summary: Updating and Maintaining Gameplay systems for a 5M+ Download Scale published game
 
 intro:
 Experience the thrill of driving through Bangladesh’s vibrant roads in a realistic bus simulation adventure. Manage your own bus, explore familiar routes, navigate challenging traffic, and bring the country’s unique transport culture to life behind the wheel.
